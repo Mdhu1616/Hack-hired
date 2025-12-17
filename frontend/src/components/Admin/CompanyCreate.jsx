@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import axios from "axios";
@@ -61,7 +61,7 @@ const CompanyCreate = () => {
           <input
             type="text"
             className="my-2 p-3 w-full border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-[#C97CF8] shadow-sm"
-            placeholder="Hire_Up, Microsoft etc."
+            placeholder="hack and hired, Microsoft etc."
             onChange={(e) => setCompanyName(e.target.value)}
           />
           {/* Buttons */}

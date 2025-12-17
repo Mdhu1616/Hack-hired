@@ -100,6 +100,16 @@ const Header = () => {
             >
               Jobs
             </NavLink>
+            <NavLink
+              to="/quiz"
+              className={`text-lg font-semibold ${
+                location.pathname.startsWith("/quiz")
+                  ? "underline text-black"
+                  : "text-gray-500 hover:text-black"
+              }`}
+            >
+              Skill Assessment
+            </NavLink>
           </>
         )}
 

@@ -17,7 +17,8 @@ export const register = async (req, res) => {
             return res.status(400).json({ message: "User already exists with this email.", success: false });
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
+    // Reduce salt rounds for faster hashing in development
+    const hashedPassword = await bcrypt.hash(password, 6);
 
         let profilePhoto = null;
 
@@ -46,13 +47,18 @@ export const register = async (req, res) => {
         return res.status(201).json({ message: "Account created successfully.", success: true });
 
     } catch (error) {
-        console.error("Server Error:", error);
-        return res.status(500).json({ message: "Internal server error", success: false });
+        console.error("Register Error Details:", {
+            message: error.message,
+            stack: error.stack,
+            error
+        });
+        return res.status(500).json({ message: "Internal server error", success: false, error: error.message });
     }
 };
 
 export const login = async (req, res) => {
     try {
+        const start = Date.now();
         const { email, password, role } = req.body;
 
         if (!email || !password || !role) {
@@ -60,33 +66,37 @@ export const login = async (req, res) => {
                 message: "Something is missing",
                 success: false
             });
-        };
+        }
+        console.log('Login: finding user...');
         let user = await User.findOne({ email });
+        console.log('Login: user found in', Date.now() - start, 'ms');
         if (!user) {
             return res.status(400).json({
                 message: "Incorrect email or password.",
                 success: false,
             })
         }
+        console.log('Login: checking password...');
         const isPasswordMatch = await bcrypt.compare(password, user.password);
+        console.log('Login: password checked in', Date.now() - start, 'ms');
         if (!isPasswordMatch) {
             return res.status(400).json({
                 message: "Incorrect email or password.",
                 success: false,
             })
-        };
-        // check role is correct or not
+        }
         if (role !== user.role) {
             return res.status(400).json({
                 message: "Account doesn't exist with current role.",
                 success: false
             })
-        };
-
+        }
+        console.log('Login: creating token...');
         const tokenData = {
             userId: user._id
         }
         const token = await jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: '1d' });
+        console.log('Login: token created in', Date.now() - start, 'ms');
 
         user = {
             _id: user._id,
@@ -97,13 +107,15 @@ export const login = async (req, res) => {
             profile: user.profile
         }
 
-        return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpsOnly: true, sameSite: 'strict' }).json({
+        console.log('Login: total time', Date.now() - start, 'ms');
+    return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' }).json({
             message: `Welcome back ${user.fullname}`,
             user,
             success: true
         })
     } catch (error) {
-        console.log(error);
+        console.error('Login Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false, error: error.message });
     }
 }
 
@@ -114,7 +126,8 @@ export const logout = async (req, res) => {
             success: true
         })
     } catch (error) {
-        console.log(error);
+        console.error('Logout Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false });
     }
 }
 export const updateProfile = async (req, res) => {

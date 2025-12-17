@@ -5,7 +5,9 @@ const Logo = () => {
 
   return (
     <div className="logo mr-auto cursor-pointer" onClick={() => navigate("/")}>
-      <img src="/logo.svg" alt="Logo" className="h-8 w-auto" loading="lazy" />
+      <h1 className="text-3xl font-bold bg-gradient-to-r from-[#C97CF8] to-[#A45DE6] bg-clip-text text-transparent hover:scale-105 transition-transform">
+        Hack & Hired
+      </h1>
     </div>
   );
 };

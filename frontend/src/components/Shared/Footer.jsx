@@ -9,7 +9,9 @@ const Footer = () => {
       <div className="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Logo */}
         <div className="relative z-10">
-          <img src="/blogo.svg" alt="Brand Logo" />
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-[#C97CF8] to-[#A45DE6] bg-clip-text text-transparent">
+            Hack & Hired
+          </h1>
         </div>
 
         {/* About Section */}
@@ -62,37 +64,20 @@ const Footer = () => {
         {/* Members */}
         <div className="relative z-10">
           <h3 className="font-semibold text-lg">Members</h3>
-          <p className="text-gray-400 mt-2">Nikhil Kumar</p>
-          <p className="text-gray-400 mt-2">Aditya Mankar</p>
-          <p className="text-gray-400 mt-2">Yash Shinde</p>
-          <p className="text-gray-400 mt-2">Vivek Tiwari</p>
-          <p className="text-gray-400 mt-2">Utakarsh Parihar</p>
+          <p className="text-gray-400 mt-2">Madhumitha</p>
+          <p className="text-gray-400 mt-2">Sathwika</p>
+          <p className="text-gray-400 mt-2">Keerthi</p>
+          <p className="text-gray-400 mt-2">Prasanna</p>
         </div>
       </div>
 
       {/* Social Media Icons */}
       <div className="mt-6 relative z-10">
         <div className="flex gap-4">
-          <img
-            src="/social/twitter.svg"
-            alt="Twitter"
-            className="w-8 h-8 cursor-pointer"
-          />
-          <img
-            src="/social/youtube.svg"
-            alt="YouTube"
-            className="w-8 h-8 cursor-pointer"
-          />
-          <img
-            src="/social/facebook.svg"
-            alt="Facebook"
-            className="w-8 h-8 cursor-pointer"
-          />
-          <img
-            src="/social/instagram.svg"
-            alt="Instagram"
-            className="w-8 h-8 cursor-pointer"
-          />
+          <img src="/social/twitter.svg" alt="Twitter" className="w-8 h-8 cursor-pointer" loading="eager" />
+          <img src="/social/youtube.svg" alt="YouTube" className="w-8 h-8 cursor-pointer" loading="eager" />
+          <img src="/social/facebook.svg" alt="Facebook" className="w-8 h-8 cursor-pointer" loading="eager" />
+          <img src="/social/instagram.svg" alt="Instagram" className="w-8 h-8 cursor-pointer" loading="eager" />
         </div>
       </div>
 

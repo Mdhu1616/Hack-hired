@@ -92,6 +92,44 @@ Identify key fields in job postings and candidate profiles, such as job title, d
 
 ---
 
+## 🚀 How to Run
+
+### Prerequisites
+- **Node.js** (v14+)
+- **MongoDB** (v4.4+)
+
+### Quick Start (Windows)
+1. Run `SETUP_MONGODB.bat` as Administrator (one time only)
+2. Run `START_ALL.bat`
+3. Wait 10 seconds for all services to start
+4. Open: `http://localhost:5173`
+
+### Manual Start (All OS)
+
+**Terminal 1 - MongoDB:**
+```bash
+mongod --dbpath C:\data\db  # Windows
+mongod --dbpath /data/db    # Linux/Mac
+```
+
+**Terminal 2 - Backend:**
+```bash
+cd backend
+npm install
+npm start
+```
+
+**Terminal 3 - Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then open: `http://localhost:5173`
+
+---
+
 ## Expected Deliverables
 
 1. **Codebase**: Complete MERN stack project with clean, modular code.

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -67,7 +67,7 @@ const Hero = () => {
 
       {/* Hero Image */}
       <div>
-        <img src="/hero/image.svg" alt="Hero Illustration" className="w-96" />
+        <img src="/hero/image.svg" alt="Hero Illustration" className="w-96" loading="eager" />
       </div>
 
       {/* Gradient Fade-Out Effect */}

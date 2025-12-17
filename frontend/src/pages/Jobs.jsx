@@ -26,15 +26,15 @@ const Jobs = () => {
   return (
     <>
       <Header />
-      <div className="max-w-7xl mx-auto px-4 mt-25">
-        <div className="flex flex-col md:flex-row gap-5">
+      <div className="max-w-full mx-auto px-0 mt-25">
+        <div className="flex flex-col md:flex-row gap-0">
           {/* Filter Sidebar */}
-          <div className="w-full md:w-1/4">
+          <div>
             <FilterCard />
           </div>
 
           {/* Job Listings */}
-          <div className="pb-5 w-full">
+          <div className="pb-5 flex-1 px-4">
             {filterJobs.length <= 0 ? (
               <span className="text-center block text-gray-500">
                 Job not found

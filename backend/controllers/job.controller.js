@@ -30,7 +30,8 @@ export const postJob = async (req, res) => {
             success: true
         });
     } catch (error) {
-        console.log(error);
+        console.error('PostJob Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false, error: error.message });
     }
 }
 // student k liye
@@ -57,7 +58,8 @@ export const getAllJobs = async (req, res) => {
             success: true
         })
     } catch (error) {
-        console.log(error);
+        console.error('GetAllJobs Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false, error: error.message });
     }
 }
 // student
@@ -75,7 +77,8 @@ export const getJobById = async (req, res) => {
         };
         return res.status(200).json({ job, success: true });
     } catch (error) {
-        console.log(error);
+        console.error('GetJobById Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false, error: error.message });
     }
 }
 // admin kitne job create kra hai abhi tk
@@ -97,7 +100,8 @@ export const getAdminJobs = async (req, res) => {
             success: true
         })
     } catch (error) {
-        console.log(error);
+        console.error('GetAdminJobs Error:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false, error: error.message });
     }
 }
 export const updateJob = async (req, res) => {
